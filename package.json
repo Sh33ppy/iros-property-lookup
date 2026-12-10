@@ -5,7 +5,7 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "build:desktop": "vite build desktop",
+    "build:parcel": "vite build parcel",
     "dev": "concurrently -n vite,worker -c cyan,magenta \"vite\" \"wrangler dev --port 8787\"",
     "dev:web": "vite",
     "dev:worker": "wrangler dev --port 8787",

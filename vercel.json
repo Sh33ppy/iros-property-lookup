@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:parcel",
+  "outputDirectory": "parcel/dist",
+  "fluid": true,
+  "regions": ["icn1"],
+  "functions": {
+    "api/*.js": { "maxDuration": 300 }
+  }
+}

@@ -9,7 +9,7 @@ import {review,exportRecords} from './model.mjs';
 
 async function api(name,body){
   const response=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const data=await response.json();
+  const data=await response.json().catch(()=>({error:'조회 서버가 응답하지 않았습니다. 검색 사용 내역을 확인하세요.'}));
   if(!response.ok) throw new Error(data.error || '요청 실패');
   return data;
 }
@@ -79,7 +79,7 @@ function App(){
     return result.length+'건 조회 · '+result.filter(r=>r.chosen).length+'건 자동 확정';
   }
   return <main><header><span>토지 등기</span><h1>필지 일괄 조회</h1></header>
-    <details><summary>API 설정</summary><p>발급받은 키는 현재 창에서만 사용합니다. 지도 선택에는 브이월드 키, 고유번호 조회에는 에이픽 키가 필요합니다.</p>
+    <details><summary>API 설정</summary><p>지도 선택에는 브이월드 키, 고유번호 조회에는 에이픽 키가 필요합니다. 브이월드 키의 서비스 URL에 <strong>{window.location.origin}</strong>을 등록하세요. 키는 이 창에서 입력하고 조회할 때 사용합니다.</p>
     <label>브이월드 <input disabled={busy} type="password" value={vkey} onChange={e=>setVkey(e.target.value)} /></label>
     <label>에이픽 <input disabled={busy} type="password" value={akey} onChange={e=>setAkey(e.target.value)} /></label></details>
     <div className="columns"><section><h2>지도에서 선택</h2><div className="actions"><input disabled={busy} value={place} placeholder="이동할 지번 또는 도로명 주소" onChange={e=>setPlace(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&place.trim())task(locate);}}/><button disabled={busy||!place.trim()} onClick={()=>task(locate)}>위치 찾기</button></div>

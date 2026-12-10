@@ -1,18 +1,10 @@
 # IROS 부동산고유번호 조회 서비스
 
-## Windows 로컬 프로그램
+## Vercel 필지 조회
 
-배포 ZIP을 모두 풀고 **필지조회.exe**를 실행한다. 기본 브라우저에 지도와 조회 화면이 열린다. 브이월드 키로 위치 검색과 연속지적도 조회를 하고, 에이픽 키로 선택한 지번의 등기 고유번호를 조회한다. 주소를 붙여넣을 때는 에이픽 키만 필요하다. 사용법은 [Windows 안내](desktop/README.txt)에 있다.
+Vercel에서 GitHub 저장소를 Import하고 Root Directory를 저장소 루트로 둔다. `vercel.json`이 빌드 명령, 출력 폴더, API 함수 설정을 지정한다. 변경을 배포하려면 작업 커밋을 Vercel에 연결된 생산 브랜치로 푸시하거나 병합한다.
 
-소스에서 빌드하려면 Node.js 24 x64와 npm을 설치하고 아래 명령을 실행한다. 마지막 명령의 NodeFolder는 공식 Windows x64 배포 압축을 해제한 폴더다. Destination은 새 배포 폴더 경로다.
-
-```powershell
-npm ci
-npm run build:desktop
-node desktop/server.mjs
-# 서버 종료 후 휴대용 배포 폴더 생성
-.\desktop\package.ps1 -NodeFolder C:\tools\node-win-x64 -Destination .\parcel-windows
-```
+배포 URL을 브이월드 키의 서비스 URL로 등록한 뒤 앱의 API 설정에 브이월드와 에이픽 키를 입력한다. 지도에서 필지를 클릭하거나 구역을 그려 선택하고 고유번호를 조회한다. 주소 목록을 붙여넣으면 에이픽 키만 필요하다. 등기소 등록용 엑셀은 포함된 양식을 사용하고 30건 단위로 내려받는다. 인터넷등기소 등록과 결제는 사용자가 진행한다.
 
 주소를 대량으로 입력하면 **부동산고유번호(14자리)**를 일괄 조회하고, 인터넷등기소 **일괄열람 등록양식(.xls)**을 자동 생성하는 웹 서비스. 토지·건물 관련 가격과 이용계획 자료도 함께 조회해 PDF/XLSX로 묶어준다.
 
