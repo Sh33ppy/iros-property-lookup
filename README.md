@@ -1,5 +1,19 @@
 # IROS 부동산고유번호 조회 서비스
 
+## Windows 로컬 프로그램
+
+배포 ZIP을 모두 풀고 **필지조회.exe**를 실행한다. 기본 브라우저에 지도와 조회 화면이 열린다. 브이월드 키로 위치 검색과 연속지적도 조회를 하고, 에이픽 키로 선택한 지번의 등기 고유번호를 조회한다. 주소를 붙여넣을 때는 에이픽 키만 필요하다. 사용법은 [Windows 안내](desktop/README.txt)에 있다.
+
+소스에서 빌드하려면 Node.js 24 x64와 npm을 설치하고 아래 명령을 실행한다. 마지막 명령의 NodeFolder는 공식 Windows x64 배포 압축을 해제한 폴더다. Destination은 새 배포 폴더 경로다.
+
+```powershell
+npm ci
+npm run build:desktop
+node desktop/server.mjs
+# 서버 종료 후 휴대용 배포 폴더 생성
+.\desktop\package.ps1 -NodeFolder C:\tools\node-win-x64 -Destination .\parcel-windows
+```
+
 주소를 대량으로 입력하면 **부동산고유번호(14자리)**를 일괄 조회하고, 인터넷등기소 **일괄열람 등록양식(.xls)**을 자동 생성하는 웹 서비스. 토지·건물 관련 가격과 이용계획 자료도 함께 조회해 PDF/XLSX로 묶어준다.
 
 세무·법무 실무에서 주소를 하나씩 검색하던 반복 작업을 없애는 것이 목표다. 조회·양식 생성까지 자동화하며, 인터넷등기소 로그인·결제·열람·저장은 사용자가 직접 수행한다.

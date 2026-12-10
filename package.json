@@ -5,6 +5,7 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
+    "build:desktop": "vite build desktop",
     "dev": "concurrently -n vite,worker -c cyan,magenta \"vite\" \"wrangler dev --port 8787\"",
     "dev:web": "vite",
     "dev:worker": "wrangler dev --port 8787",
@@ -15,6 +16,7 @@
   },
   "dependencies": {
     "jszip": "^3.10.1",
+    "leaflet": "1.9.4",
     "pdf-lib": "^1.17.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

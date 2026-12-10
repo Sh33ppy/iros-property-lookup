@@ -17,7 +17,14 @@ const HEADERS = [
   '상태',
 ];
 
-function buildBatchXls(records: PropertyRecord[]): ArrayBuffer {
+function buildBatchXls(records: PropertyRecord[], template?: ArrayBuffer): ArrayBuffer {
+  if (template) {
+    const workbook = XLSX.read(template, { type: 'array', cellStyles: true });
+    const sheet = workbook.Sheets['등록양식'];
+    if (!sheet || sheet.A1?.v !== HEADERS[0]) throw new Error('등록양식을 확인하세요.');
+    XLSX.utils.sheet_add_aoa(sheet, records.map(record => [record.pinFmt]), { origin: 'A2' });
+    return XLSX.write(workbook, { bookType: 'biff8', type: 'array' }) as ArrayBuffer;
+  }
   const aoa: string[][] = [HEADERS];
   for (const r of records) {
     aoa.push([
@@ -73,19 +80,19 @@ export function batchCount(pinCount: number): number {
 }
 
 /** 전체 레코드 → 등록양식 다운로드. 1개 batch면 .xls, 여러 개면 zip. */
-export async function downloadBatches(records: PropertyRecord[], jobName = 'iros'): Promise<void> {
+export async function downloadBatches(records: PropertyRecord[], jobName = 'iros', template?: ArrayBuffer): Promise<void> {
   const batches = chunk(records, BATCH_SIZE);
   if (batches.length === 0) return;
 
   if (batches.length === 1) {
-    const buf = buildBatchXls(batches[0]);
+    const buf = buildBatchXls(batches[0], template);
     triggerDownload(new Blob([buf], { type: 'application/vnd.ms-excel' }), `${jobName}_batch_001.xls`);
     return;
   }
 
   const zip = new JSZip();
   batches.forEach((b, i) => {
-    zip.file(`${jobName}_batch_${String(i + 1).padStart(3, '0')}.xls`, buildBatchXls(b));
+    zip.file(`${jobName}_batch_${String(i + 1).padStart(3, '0')}.xls`, buildBatchXls(b, template));
   });
   const blob = await zip.generateAsync({ type: 'blob' });
   triggerDownload(blob, `${jobName}_${batches.length}개_batch.zip`);
